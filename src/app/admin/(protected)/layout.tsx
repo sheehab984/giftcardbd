@@ -4,7 +4,6 @@ import { ShoppingBag, Package, LogOut } from 'lucide-react'
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-slate-100 flex">
-      {/* Sidebar */}
       <aside className="w-56 bg-slate-900 text-slate-300 flex flex-col flex-shrink-0">
         <div className="h-16 flex items-center px-5 border-b border-slate-800">
           <div className="flex items-center gap-2 font-bold text-white">
@@ -26,7 +25,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </div>
       </aside>
 
-      {/* Content */}
       <div className="flex-1 flex flex-col min-w-0">
         <header className="h-16 bg-white border-b border-slate-200 flex items-center px-6">
           <h1 className="font-semibold text-slate-900">GiftCard BD — Admin</h1>

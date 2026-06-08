@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { Product } from '@/types'
-import { ArrowRight, Shield, Zap, Clock } from 'lucide-react'
+import { ArrowRight, Shield, Zap, Clock, MessageCircle } from 'lucide-react'
+import { AppleLogo, GooglePlayLogo } from '@/components/ui/BrandLogos'
 
 export const revalidate = 60
 
@@ -22,18 +23,22 @@ function ProductCard({ product }: { product: Product }) {
       href={`/checkout?product=${product.id}`}
       className="group bg-white rounded-2xl border border-slate-200 p-6 hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-100 transition-all duration-200 flex flex-col items-center text-center cursor-pointer"
     >
-      <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-4 text-2xl ${isApple ? 'bg-slate-900' : 'bg-white border-2 border-slate-100'}`}>
-        {isApple ? '🍎' : '🎮'}
+      <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-4 ${isApple ? 'bg-slate-900' : 'bg-white border-2 border-slate-100'}`}>
+        {isApple
+          ? <AppleLogo className="w-7 h-7" />
+          : <GooglePlayLogo className="w-8 h-8" />
+        }
       </div>
       <div className="text-3xl font-bold text-slate-900 mb-1">
         ${product.denomination}
       </div>
       <div className="text-xs text-slate-400 uppercase tracking-widest mb-4">USD</div>
-      <div className="w-full bg-indigo-50 rounded-xl py-3 mb-4">
-        <span className="text-2xl font-bold text-indigo-600">৳{product.price_bdt.toLocaleString()}</span>
+      <div className="w-full bg-indigo-50 rounded-xl py-2.5 mb-4 flex items-center justify-center gap-1.5 text-indigo-500 text-sm">
+        <MessageCircle className="w-3.5 h-3.5" />
+        <span className="font-medium">Ask for price</span>
       </div>
       <div className="w-full bg-indigo-600 group-hover:bg-indigo-700 text-white rounded-xl py-2.5 text-sm font-semibold transition-colors flex items-center justify-center gap-2">
-        Buy Now <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+        Order Now <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
       </div>
     </Link>
   )
@@ -72,7 +77,9 @@ export default async function HomePage() {
         {apple.length > 0 && (
           <section className="mb-16">
             <div className="flex items-center gap-3 mb-8">
-              <div className="w-10 h-10 bg-slate-900 rounded-xl flex items-center justify-center text-xl">🍎</div>
+              <div className="w-10 h-10 bg-slate-900 rounded-xl flex items-center justify-center">
+                <AppleLogo className="w-5 h-5" />
+              </div>
               <div>
                 <h2 className="text-xl font-bold text-slate-900">Apple Gift Card</h2>
                 <p className="text-sm text-slate-500">App Store, Apple TV, Music &amp; more</p>
@@ -88,7 +95,9 @@ export default async function HomePage() {
         {google.length > 0 && (
           <section className="mb-16">
             <div className="flex items-center gap-3 mb-8">
-              <div className="w-10 h-10 bg-white border-2 border-slate-100 rounded-xl flex items-center justify-center text-xl shadow-sm">🎮</div>
+              <div className="w-10 h-10 bg-white border-2 border-slate-100 rounded-xl flex items-center justify-center shadow-sm">
+                <GooglePlayLogo className="w-6 h-6" />
+              </div>
               <div>
                 <h2 className="text-xl font-bold text-slate-900">Google Play Gift Card</h2>
                 <p className="text-sm text-slate-500">Apps, games, movies &amp; more on Android</p>
