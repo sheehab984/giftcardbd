@@ -8,11 +8,11 @@ export function AppleLogo({ className }: { className?: string }) {
 
 export function GooglePlayLogo({ className }: { className?: string }) {
   return (
-    <svg viewBox="25 0 401 499" className={className} aria-label="Google Play">
-      <path fill="#4285F4" d="M47 0C34 6.8 25.3 19.2 25.3 35.3v253.4c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0z" />
-      <path fill="#EA4335" d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1z" />
-      <path fill="#FBBC04" d="M425.2 225.6l-58.3-33.5-65.4 64.8 65.4 64.8 59.1-34c16.8-9.7 16.8-34.2-.8-62.1z" />
-      <path fill="#34A853" d="M104.6 499l280.8-161.2-60.1-60.1L104.6 499z" />
+    <svg viewBox="0 0 28.99 31.99" className={className} aria-label="Google Play" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#EA4335" d="M13.54 15.28.12 29.34a3.66 3.66 0 0 0 5.33 2.16l15.1-8.6Z" />
+      <path fill="#FBBC04" d="m27.11 12.89-6.53-3.74-7.35 6.45 7.38 7.28 6.48-3.7a3.54 3.54 0 0 0 1.5-4.79 3.62 3.62 0 0 0-1.5-1.5z" />
+      <path fill="#4285F4" d="M.12 2.66a3.57 3.57 0 0 0-.12.92v24.84a3.57 3.57 0 0 0 .12.92L14 15.64Z" />
+      <path fill="#34A853" d="m13.64 16 6.94-6.85L5.5.51A3.73 3.73 0 0 0 3.63 0 3.64 3.64 0 0 0 .12 2.65Z" />
     </svg>
   )
 }
