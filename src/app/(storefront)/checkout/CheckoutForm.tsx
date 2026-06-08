@@ -29,6 +29,7 @@ export default function CheckoutForm() {
     paymentRef: '',
   })
   const [proofFile, setProofFile] = useState<File | null>(null)
+  const [submitError, setSubmitError] = useState('')
 
   useEffect(() => {
     if (productId) {
@@ -47,37 +48,44 @@ export default function CheckoutForm() {
   async function handlePaymentSubmit(e: React.FormEvent) {
     e.preventDefault()
     setSubmitting(true)
-    const supabase = createClient()
+    setSubmitError('')
 
+    // Upload proof file client-side to Supabase Storage first
     let proofUrl: string | null = null
     if (proofFile) {
+      const supabase = createClient()
       const ext = proofFile.name.split('.').pop()
       const path = `${Date.now()}.${ext}`
       const { data } = await supabase.storage.from('proofs').upload(path, proofFile)
       if (data) proofUrl = data.path
     }
 
-    const payload: Record<string, unknown> = {
-      customer_name: form.name,
-      customer_email: form.email.toLowerCase(),
-      customer_phone: form.phone || null,
-      payment_method: form.paymentMethod,
-      payment_reference: form.paymentRef || null,
-      proof_file_url: proofUrl,
-      status: 'PAYMENT_SUBMITTED',
-    }
+    // Submit order through API route (handles rate limiting + email)
+    const res = await fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        customer_name: form.name,
+        customer_email: form.email,
+        customer_phone: form.phone || null,
+        payment_method: form.paymentMethod,
+        payment_reference: form.paymentRef || null,
+        proof_file_url: proofUrl,
+        product_id: product?.id ?? null,
+        custom_request: !product ? form.customRequest : null,
+        custom_amount: !product ? form.customAmount : null,
+      }),
+    })
 
-    if (product) {
-      payload.product_id = product.id
-      payload.total_price_bdt = product.price_bdt
-    } else {
-      payload.custom_request = form.customRequest
-      payload.total_price_bdt = parseFloat(form.customAmount) || 0
-    }
-
-    const { data } = await supabase.from('orders').insert(payload).select().single()
+    const json = await res.json()
     setSubmitting(false)
-    if (data) router.push(`/orders/${data.reference}`)
+
+    if (!res.ok) {
+      setSubmitError(json.error ?? 'Something went wrong. Please try again.')
+      return
+    }
+
+    router.push(`/orders/${json.reference}`)
   }
 
   return (
@@ -189,6 +197,11 @@ export default function CheckoutForm() {
                 <input type="file" accept="image/*,.pdf" className="hidden" onChange={e => setProofFile(e.target.files?.[0] ?? null)} />
               </label>
             </div>
+            {submitError && (
+              <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-xl px-4 py-3">
+                {submitError}
+              </div>
+            )}
             <div className="flex gap-3 pt-2">
               <button type="button" onClick={() => setStep('details')}
                 className="flex-1 border border-slate-200 hover:border-slate-300 text-slate-700 font-semibold py-3 rounded-xl text-sm transition-colors">
